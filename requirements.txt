@@ -1,0 +1,5 @@
+streamlit>=1.45
+anthropic>=1.11
+pandas>=2.2
+plotly>=5.20
+reportlab>=4.0
