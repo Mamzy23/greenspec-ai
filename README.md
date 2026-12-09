@@ -73,7 +73,7 @@ data/materials.csv           29 materials with reference values and 0-10 scores
 scripts/
   build_materials_db.py      Regenerates materials.csv from reference values (documents the method)
   run_product_tests.py       Phase-4 test plan: 10 real products -> docs/test_results.md
-tests/                       59 automated tests (pytest): unit, integration and UI (Streamlit AppTest)
+tests/                       60 automated tests (pytest): unit, integration and UI (Streamlit AppTest)
 docs/                        Test results, sample PDF reports, screenshots
 ```
 
@@ -121,7 +121,7 @@ also estimates absolute footprints: `mass × per-kg factor × process overhead`.
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest                       # 59 automated tests
+python -m pytest                       # 60 automated tests
 python scripts/run_product_tests.py    # 10-product test plan (add --ai to include Claude)
 ```
 

@@ -108,13 +108,15 @@ st.session_state.setdefault("result", None)
 with st.sidebar:
     st.title("🌱 GreenSpec AI")
     st.caption("AI-assisted sustainable product design advisor")
-    use_ai = st.toggle("Use Claude AI suggestions", value=True,
+    claude_ready = bool(api_key)
+    use_ai = st.toggle("Use Claude AI suggestions", value=claude_ready, disabled=not claude_ready,
                        help="Off = offline rule engine (no API cost, works without internet).")
-    if api_key:
+    if claude_ready:
         st.success("Claude API key configured", icon="🔑")
     else:
-        st.info("No ANTHROPIC_API_KEY secret found. The app will try your local Anthropic "
-                "login and otherwise fall back to the offline rule engine.", icon="ℹ️")
+        st.info("Claude is not configured, so suggestions come from the built-in offline "
+                "engine, which ranks greener alternatives from the materials database. "
+                "Add an ANTHROPIC_API_KEY secret to turn Claude on.", icon="ℹ️")
     st.caption(f"Materials database: **{len(db.names)} materials** · source: {db_source}")
     st.divider()
     st.markdown("**Try an example**")
@@ -192,6 +194,8 @@ with tab_analyse:
                                                      notice=f"Claude unavailable ({e}) - showing offline suggestions.")
             if advice is None:
                 advice = offline_suggestions(db, mat, process)
+                if not claude_ready:
+                    advice.source = "Offline rule engine (Claude not configured)"
             advice = annotate_with_db(advice, db, mat, process)
             result = dict(product=product.strip(), description=description or "", market=market,
                           card=card, advice=advice, regs=regs)
